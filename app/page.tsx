@@ -1,350 +1,259 @@
+import Link from "next/link";
+import { CopyEmailButton } from "../components/copy-email-button";
+import { Footer } from "../components/footer";
+import { ArrowRightIcon, ArrowUpRightIcon } from "../components/icons";
+import { Navbar } from "../components/navbar";
+import { ProjectsShowcase } from "../components/projects-showcase";
+import {
+  CERTIFICATIONS,
+  EDUCATION,
+  EXPERIENCE,
+  HERO_METRICS,
+  PROFILE,
+  PROJECTS,
+  SKILL_GROUPS,
+} from "../data/portfolio";
+
 export default function Home() {
+  const featured = PROJECTS[0];
+
   return (
-    <main>
-      <nav className="navbar">
-        <a href="#" className="logo">
-          RK.
-        </a>
+    <div className="page-shell">
+      <Navbar />
 
-        <div className="nav-links">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#achievements">Achievements</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
-        </div>
+      <main>
+        <section className="hero-section">
+          <div className="hero-grid">
+            <div>
+              <div className="status-pill">
+                <span className="status-pulse" aria-hidden="true" />
+                <span>{PROFILE.availability}</span>
+              </div>
 
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="nav-resume"
-        >
-          Resume ↗
-        </a>
-      </nav>
+              <h1 className="hero-title">
+                {PROFILE.heroHeadlineTop}
+                <span className="hero-title-accent">{PROFILE.heroHeadlineAccent}</span>
+              </h1>
 
-      <section className="hero">
-        <p className="eyebrow">COMPUTER SCIENCE & DATA SCIENCE</p>
+              <p className="hero-summary">{PROFILE.heroSummary}</p>
 
-        <h1>
-          Hi, I&apos;m
-          <br />
-          <span>Ramakrishna.</span>
-        </h1>
+              <div className="hero-actions">
+                <a href="#projects" className="btn-primary">
+                  <span>Explore Projects</span>
+                  <ArrowRightIcon className="icon-xs" />
+                </a>
 
-        <p className="hero-text">
-          I build data-driven applications, machine learning solutions,
-          and software projects while continuously improving my problem-solving
-          skills.
-        </p>
+                <a
+                  href={PROFILE.resumePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <span>Resume PDF</span>
+                  <ArrowUpRightIcon className="icon-xs" />
+                </a>
 
-        <div className="hero-buttons">
-          <a href="#projects" className="primary-button">
-            View Projects
-          </a>
+                <CopyEmailButton email={PROFILE.email} />
+              </div>
 
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="secondary-button"
-          >
-            Download Resume
-          </a>
+              <div className="hero-links-row">
+                <span>{PROFILE.location}</span>
+                <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
+                  GitHub <ArrowUpRightIcon className="icon-xs" />
+                </a>
+                <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn <ArrowUpRightIcon className="icon-xs" />
+                </a>
+              </div>
+            </div>
 
-          <a href="#contact" className="secondary-button">
-            Contact Me
-          </a>
-        </div>
+            <aside className="snapshot-panel" aria-label="Engineer Snapshot">
+              <div className="snapshot-header">
+                <div className="snapshot-identity">
+                  <strong>{PROFILE.name}</strong>
+                  <span>{PROFILE.role}</span>
+                </div>
+                <span className="snapshot-badge">B.Tech &apos;28</span>
+              </div>
 
-        <div className="quick-info">
-          <span>Python</span>
-          <span>SQL</span>
-          <span>Machine Learning</span>
-          <span>Data Analytics</span>
-        </div>
-      </section>
+              <div className="metrics-grid">
+                {HERO_METRICS.map((metric) => (
+                  <div key={metric.label} className="metric-box">
+                    <strong>{metric.value}</strong>
+                    <span>{metric.label}</span>
+                  </div>
+                ))}
+              </div>
 
-      <section id="about" className="section">
-        <p className="section-label">01 — ABOUT</p>
-
-        <h2>Building with code, data & curiosity.</h2>
-
-        <p className="section-text">
-          I&apos;m a Computer Science student with a strong interest in
-          software development, data science, machine learning, and problem
-          solving. I enjoy turning ideas into practical projects and learning
-          new technologies through hands-on development.
-        </p>
-      </section>
-
-      <section id="skills" className="section">
-        <p className="section-label">02 — SKILLS</p>
-
-        <div className="skills-grid">
-          <div className="skill-card">
-            <h3>Programming</h3>
-            <p>C · Python · Java · R</p>
+              <div className="snapshot-focus">
+                <p className="mini-label">LATEST FLAGSHIP BUILD</p>
+                <p className="snapshot-focus-title">{featured.title}</p>
+                <p className="snapshot-focus-desc">{featured.tagline}</p>
+                <Link href={`/projects/${featured.slug}`} className="snapshot-focus-link">
+                  <span>Read case study</span>
+                  <ArrowRightIcon className="icon-xs" />
+                </Link>
+              </div>
+            </aside>
           </div>
+        </section>
 
-          <div className="skill-card">
-            <h3>Data</h3>
-            <p>SQL · MongoDB · Pandas · Excel · Power BI</p>
-          </div>
-
-          <div className="skill-card">
-            <h3>Machine Learning</h3>
-            <p>Scikit-learn · Data Analysis · Data Visualization</p>
-          </div>
-
-          <div className="skill-card">
-            <h3>Development</h3>
-            <p>Streamlit · OpenCV · Git · GitHub</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" className="section">
-        <p className="section-label">03 — EXPERIENCE</p>
-
-        <div className="experience-card">
-          <div>
-            <p className="experience-date">SEP 2026 — OCT 2026</p>
-
-            <h3>Data Analyst Intern</h3>
-
-            <p className="company">
-              SWYNEX Technologies · Remote
+        <section id="about" className="section-block">
+          <div className="section-header">
+            <div>
+              <p className="section-eyebrow">01 // ABOUT &amp; EXPERIENCE</p>
+              <h2 className="section-heading">{PROFILE.aboutHeadline}</h2>
+            </div>
+            <p className="section-subcopy">
+              Combining algorithmic problem solving with practical product engineering and applied
+              data analytics.
             </p>
           </div>
 
-          <p>
-            Data & AI internship focused on structured data analytics
-            assignments, data cleaning, analysis, and interactive dashboard
-            development.
-          </p>
-        </div>
-      </section>
+          <div className="bento-two-col">
+            <article className="panel-card">
+              <h3>About Me</h3>
+              <p className="panel-body">{PROFILE.aboutBody}</p>
+              <div className="about-meta-row">
+                <span className="meta-chip">Python &amp; TypeScript</span>
+                <span className="meta-chip">Full-Stack AI</span>
+                <span className="meta-chip">Data Pipelines</span>
+                <span className="meta-chip">600+ CodeChef</span>
+              </div>
+            </article>
 
-      <section id="projects" className="section">
-        <p className="section-label">04 — PROJECTS</p>
+            <article id="experience" className="panel-card">
+              <div className="experience-top">
+                <div>
+                  <h3>{EXPERIENCE.role}</h3>
+                  <p className="experience-company">
+                    {EXPERIENCE.company} · {EXPERIENCE.mode}
+                  </p>
+                </div>
+                <span className="period-pill">{EXPERIENCE.period}</span>
+              </div>
 
-        <div className="projects-grid">
-          <article className="project-card">
-            <p className="project-number">01</p>
+              <p className="panel-body">{EXPERIENCE.summary}</p>
 
-            <h3>Smart Attendance Tracker</h3>
+              <ul className="highlight-list">
+                {EXPERIENCE.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </section>
 
+        <section id="projects" className="section-block">
+          <div className="section-header">
+            <div>
+              <p className="section-eyebrow">02 // SELECTED WORK</p>
+              <h2 className="section-heading">Projects built to solve real problems.</h2>
+            </div>
+            <p className="section-subcopy">
+              Filter by domain or open any case study to inspect architecture, key features, and
+              source repositories.
+            </p>
+          </div>
+
+          <ProjectsShowcase />
+        </section>
+
+        <section id="skills" className="section-block">
+          <div className="section-header">
+            <div>
+              <p className="section-eyebrow">03 // TECHNICAL STACK</p>
+              <h2 className="section-heading">Tools I ship with.</h2>
+            </div>
+            <p className="section-subcopy">
+              From Python ML notebooks and Streamlit data apps to Next.js interfaces and Dockerized
+              FastAPI services.
+            </p>
+          </div>
+
+          <div className="skills-grid">
+            {SKILL_GROUPS.map((group) => (
+              <article key={group.index} className="panel-card">
+                <div className="skill-card-head">
+                  <h3>{group.title}</h3>
+                  <span className="mono-index">{group.index}</span>
+                </div>
+                <p className="skill-card-desc">{group.description}</p>
+                <div className="tag-row">
+                  {group.items.map((item) => (
+                    <span key={item} className="tech-pill">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="credentials" className="section-block">
+          <div className="section-header">
+            <div>
+              <p className="section-eyebrow">04 // CREDENTIALS</p>
+              <h2 className="section-heading">Education &amp; Certifications.</h2>
+            </div>
+          </div>
+
+          <div className="credentials-layout">
+            <article className="panel-card education-panel">
+              <p className="period-pill">{EDUCATION.period}</p>
+              <h3 style={{ marginTop: 16 }}>{EDUCATION.degree}</h3>
+              <p className="experience-company" style={{ marginBottom: 10 }}>
+                {EDUCATION.field}
+              </p>
+              <p className="panel-body">{EDUCATION.institution}</p>
+              <div className="cgpa-badge">{EDUCATION.cgpa}</div>
+            </article>
+
+            <div className="certifications-grid">
+              {CERTIFICATIONS.map((cert) => (
+                <article key={cert.number} className="cert-card">
+                  <span className="mono-index">{cert.number}</span>
+                  <h4>{cert.title}</h4>
+                  <p>
+                    {cert.issuer} · {cert.date}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section-block">
+          <div className="contact-banner">
+            <p className="section-eyebrow">05 // LET&apos;S CONNECT</p>
+            <h2>Open to internships &amp; impactful builds.</h2>
             <p>
-              A face-recognition based attendance system built with Python,
-              OpenCV, and InsightFace to automate student identification and
-              attendance tracking.
+              Looking for software engineering, data analytics, or applied AI internship
+              opportunities where I can contribute immediately and learn fast.
             </p>
 
-            <div className="tags">
-              <span>Python</span>
-              <span>OpenCV</span>
-              <span>InsightFace</span>
-            </div>
-
-            <a
-              href="/projects/smart-attendance-tracker"
-              className="project-link"
-            >
-              View Project →
-            </a>
-          </article>
-
-          <article className="project-card">
-            <p className="project-number">02</p>
-
-            <h3>Titanic Survival Prediction</h3>
-
-            <p>
-              A machine learning web application that predicts Titanic
-              passenger survival probabilities using Scikit-learn and
-              Streamlit.
-            </p>
-
-            <div className="tags">
-              <span>Python</span>
-              <span>Scikit-learn</span>
-              <span>Streamlit</span>
-            </div>
-
-            <a
-              href="/projects/titanic-survival-prediction"
-              className="project-link"
-            >
-              View Project →
-            </a>
-          </article>
-
-          <article className="project-card">
-            <p className="project-number">03</p>
-
-            <h3>Data Cleaning Dashboard</h3>
-
-            <p>
-              A data-focused dashboard designed to inspect, clean, analyze,
-              and visualize uploaded datasets through an interactive
-              interface.
-            </p>
-
-            <div className="tags">
-              <span>Python</span>
-              <span>Pandas</span>
-              <span>Streamlit</span>
-            </div>
-
-            <a
-              href="/projects/data-cleaning-dashboard"
-              className="project-link"
-            >
-              View Project →
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <section id="achievements" className="section">
-        <p className="section-label">05 — ACHIEVEMENTS</p>
-
-        <div className="stats-grid">
-          <div>
-            <strong>600+</strong>
-            <span>CodeChef Problems</span>
-          </div>
-
-          <div>
-            <strong>30</strong>
-            <span>LeetCode Problems</span>
-          </div>
-
-          <div>
-            <strong>8.5</strong>
-            <span>CGPA</span>
-          </div>
-
-          <div>
-            <strong>2028</strong>
-            <span>Expected Graduation</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="certifications" className="section">
-        <p className="section-label">06 — CERTIFICATIONS</p>
-
-        <div className="certifications-grid">
-          <div className="certification-card">
-            <span className="certification-number">01</span>
-            <div>
-              <h3>IBM AI Fundamentals</h3>
-              <p>IBM · December 2025</p>
+            <div className="contact-actions">
+              <a href={`mailto:${PROFILE.email}`} className="btn-primary">
+                <span>Email {PROFILE.shortName}</span>
+                <ArrowUpRightIcon className="icon-xs" />
+              </a>
+              <CopyEmailButton email={PROFILE.email} />
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRightIcon className="icon-xs" />
+              </a>
             </div>
           </div>
+        </section>
+      </main>
 
-          <div className="certification-card">
-            <span className="certification-number">02</span>
-            <div>
-              <h3>Python Essentials 1</h3>
-              <p>Cisco · February 2026</p>
-            </div>
-          </div>
-
-          <div className="certification-card">
-            <span className="certification-number">03</span>
-            <div>
-              <h3>Data Science Job Simulation</h3>
-              <p>BCG · Forage · August 2026</p>
-            </div>
-          </div>
-
-          <div className="certification-card">
-            <span className="certification-number">04</span>
-            <div>
-              <h3>Stay Ahead of AI Curve</h3>
-              <p>Google · Coursera · August 2026</p>
-            </div>
-          </div>
-
-          <div className="certification-card">
-            <span className="certification-number">05</span>
-            <div>
-              <h3>30 Days Power BI Micro Course</h3>
-              <p>SkillCourse · August 2026</p>
-            </div>
-          </div>
-
-          <div className="certification-card">
-            <span className="certification-number">06</span>
-            <div>
-              <h3>Data Analyst 101</h3>
-              <p>Simplilearn · August 2026</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="education" className="section">
-        <p className="section-label">07 — EDUCATION</p>
-
-        <div className="education-card">
-          <p className="education-date">2024 — 2028</p>
-
-          <h3>Bachelor of Technology</h3>
-
-          <p>Computer Science</p>
-
-          <p>
-            Kasireddynarayanareddy College of Engineering and Research
-          </p>
-
-          <strong>CGPA: 8.5</strong>
-        </div>
-      </section>
-
-      <section id="contact" className="contact-section">
-        <p className="section-label">08 — CONTACT</p>
-
-        <h2>Let&apos;s build something useful.</h2>
-
-        <p>
-          I&apos;m open to internships, software development opportunities,
-          data-related projects, and collaborations.
-        </p>
-
-        <a href="mailto:gurramramakrishna79@gmail.com">
-          gurramramakrishna79@gmail.com
-        </a>
-      </section>
-
-      <footer>
-        <p>© 2026 Gurram Ramakrishna</p>
-
-        <div>
-          <a
-            href="https://github.com/gurramramakrishna23"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-
-          <a
-            href="https://linkedin.com/in/gurram-rama-krishna-678b45375"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </footer>
-    </main>
+      <Footer />
+    </div>
   );
 }
