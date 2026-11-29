@@ -51,8 +51,200 @@ button {
 }
 
 .page-shell {
+  position: relative;
+  z-index: 1;
   width: min(1160px, calc(100% - 40px));
   margin: 0 auto;
+}
+
+/* 3D WEBGL SCENE & INTERACTIVE TILT */
+
+.scene-3d-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene-3d-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(52, 211, 153, 0.14),
+    rgba(255, 255, 255, 0.04) 35%,
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.depth-layer-1 {
+  transform: translateZ(16px);
+}
+
+.depth-layer-2 {
+  transform: translateZ(28px);
+}
+
+.depth-layer-3 {
+  transform: translateZ(42px);
+}
+
+.featured-tilt-wrap,
+.project-tilt-wrap {
+  border-radius: 20px;
+}
+
+.featured-tilt-wrap {
+  margin-bottom: 20px;
+}
+
+.featured-tilt-wrap .featured-project-card {
+  margin-bottom: 0;
+}
+
+.h-full {
+  height: 100%;
+}
+
+/* 3D HERO PORTRAIT STAGE */
+
+.portrait-stage-wrap {
+  position: relative;
+  padding: 6px;
+}
+
+.portrait-ambient-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 28px;
+  background: radial-gradient(
+    circle at 70% 25%,
+    rgba(52, 211, 153, 0.24),
+    rgba(56, 189, 248, 0.08) 45%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portrait-3d-card {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(18, 25, 36, 0.92), rgba(10, 14, 20, 0.96));
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.portrait-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.portrait-chip-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: #a7f3d0;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #141a24;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+}
+
+.portrait-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.portrait-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(9, 11, 14, 0.92) 4%,
+    rgba(9, 11, 14, 0.36) 44%,
+    rgba(9, 11, 14, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+.portrait-overlay-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+}
+
+.portrait-overlay-caption strong {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.portrait-overlay-caption span {
+  display: block;
+  margin-top: 2px;
+  color: #a7f3d0;
+  font-size: 12.5px;
+}
+
+.metrics-grid-compact {
+  margin: 14px 0;
+  gap: 10px;
+}
+
+.metric-box-compact {
+  padding: 12px 14px;
+}
+
+.metric-box-compact strong {
+  font-size: 24px;
 }
 
 .icon-xs {

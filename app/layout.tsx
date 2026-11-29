@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Scene3D } from "../components/scene-3d";
 import { PROFILE, SITE_URL } from "../data/portfolio";
 import "./globals.css";
 
@@ -71,7 +72,10 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <Scene3D />
+        {children}
+      </body>
     </html>
   );
 }

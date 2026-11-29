@@ -1,22 +1,19 @@
-import Link from "next/link";
 import { CopyEmailButton } from "../components/copy-email-button";
 import { Footer } from "../components/footer";
 import { ArrowRightIcon, ArrowUpRightIcon } from "../components/icons";
 import { Navbar } from "../components/navbar";
+import { Portrait3DStage } from "../components/portrait-3d-stage";
 import { ProjectsShowcase } from "../components/projects-showcase";
+import { TiltCard } from "../components/tilt-card";
 import {
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
-  HERO_METRICS,
   PROFILE,
-  PROJECTS,
   SKILL_GROUPS,
 } from "../data/portfolio";
 
 export default function Home() {
-  const featured = PROJECTS[0];
-
   return (
     <div className="page-shell">
       <Navbar />
@@ -67,33 +64,8 @@ export default function Home() {
               </div>
             </div>
 
-            <aside className="snapshot-panel" aria-label="Engineer Snapshot">
-              <div className="snapshot-header">
-                <div className="snapshot-identity">
-                  <strong>{PROFILE.name}</strong>
-                  <span>{PROFILE.role}</span>
-                </div>
-                <span className="snapshot-badge">B.Tech &apos;28</span>
-              </div>
-
-              <div className="metrics-grid">
-                {HERO_METRICS.map((metric) => (
-                  <div key={metric.label} className="metric-box">
-                    <strong>{metric.value}</strong>
-                    <span>{metric.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="snapshot-focus">
-                <p className="mini-label">LATEST FLAGSHIP BUILD</p>
-                <p className="snapshot-focus-title">{featured.title}</p>
-                <p className="snapshot-focus-desc">{featured.tagline}</p>
-                <Link href={`/projects/${featured.slug}`} className="snapshot-focus-link">
-                  <span>Read case study</span>
-                  <ArrowRightIcon className="icon-xs" />
-                </Link>
-              </div>
+            <aside aria-label="3D Portrait and Engineer Snapshot">
+              <Portrait3DStage />
             </aside>
           </div>
         </section>
@@ -111,36 +83,40 @@ export default function Home() {
           </div>
 
           <div className="bento-two-col">
-            <article className="panel-card">
-              <h3>About Me</h3>
-              <p className="panel-body">{PROFILE.aboutBody}</p>
-              <div className="about-meta-row">
-                <span className="meta-chip">Python &amp; TypeScript</span>
-                <span className="meta-chip">Full-Stack AI</span>
-                <span className="meta-chip">Data Pipelines</span>
-                <span className="meta-chip">600+ CodeChef</span>
-              </div>
-            </article>
-
-            <article id="experience" className="panel-card">
-              <div className="experience-top">
-                <div>
-                  <h3>{EXPERIENCE.role}</h3>
-                  <p className="experience-company">
-                    {EXPERIENCE.company} · {EXPERIENCE.mode}
-                  </p>
+            <TiltCard maxTilt={5}>
+              <article className="panel-card h-full">
+                <h3>About Me</h3>
+                <p className="panel-body">{PROFILE.aboutBody}</p>
+                <div className="about-meta-row">
+                  <span className="meta-chip">Python &amp; TypeScript</span>
+                  <span className="meta-chip">Full-Stack AI</span>
+                  <span className="meta-chip">Data Pipelines</span>
+                  <span className="meta-chip">600+ CodeChef</span>
                 </div>
-                <span className="period-pill">{EXPERIENCE.period}</span>
-              </div>
+              </article>
+            </TiltCard>
 
-              <p className="panel-body">{EXPERIENCE.summary}</p>
+            <TiltCard maxTilt={5}>
+              <article id="experience" className="panel-card h-full">
+                <div className="experience-top">
+                  <div>
+                    <h3>{EXPERIENCE.role}</h3>
+                    <p className="experience-company">
+                      {EXPERIENCE.company} · {EXPERIENCE.mode}
+                    </p>
+                  </div>
+                  <span className="period-pill">{EXPERIENCE.period}</span>
+                </div>
 
-              <ul className="highlight-list">
-                {EXPERIENCE.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
+                <p className="panel-body">{EXPERIENCE.summary}</p>
+
+                <ul className="highlight-list">
+                  {EXPERIENCE.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            </TiltCard>
           </div>
         </section>
 
@@ -173,20 +149,22 @@ export default function Home() {
 
           <div className="skills-grid">
             {SKILL_GROUPS.map((group) => (
-              <article key={group.index} className="panel-card">
-                <div className="skill-card-head">
-                  <h3>{group.title}</h3>
-                  <span className="mono-index">{group.index}</span>
-                </div>
-                <p className="skill-card-desc">{group.description}</p>
-                <div className="tag-row">
-                  {group.items.map((item) => (
-                    <span key={item} className="tech-pill">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </article>
+              <TiltCard key={group.index} maxTilt={5}>
+                <article className="panel-card h-full">
+                  <div className="skill-card-head">
+                    <h3>{group.title}</h3>
+                    <span className="mono-index">{group.index}</span>
+                  </div>
+                  <p className="skill-card-desc">{group.description}</p>
+                  <div className="tag-row">
+                    {group.items.map((item) => (
+                      <span key={item} className="tech-pill">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </TiltCard>
             ))}
           </div>
         </section>
@@ -200,15 +178,17 @@ export default function Home() {
           </div>
 
           <div className="credentials-layout">
-            <article className="panel-card education-panel">
-              <p className="period-pill">{EDUCATION.period}</p>
-              <h3 style={{ marginTop: 16 }}>{EDUCATION.degree}</h3>
-              <p className="experience-company" style={{ marginBottom: 10 }}>
-                {EDUCATION.field}
-              </p>
-              <p className="panel-body">{EDUCATION.institution}</p>
-              <div className="cgpa-badge">{EDUCATION.cgpa}</div>
-            </article>
+            <TiltCard maxTilt={5}>
+              <article className="panel-card education-panel">
+                <p className="period-pill">{EDUCATION.period}</p>
+                <h3 style={{ marginTop: 16 }}>{EDUCATION.degree}</h3>
+                <p className="experience-company" style={{ marginBottom: 10 }}>
+                  {EDUCATION.field}
+                </p>
+                <p className="panel-body">{EDUCATION.institution}</p>
+                <div className="cgpa-badge">{EDUCATION.cgpa}</div>
+              </article>
+            </TiltCard>
 
             <div className="certifications-grid">
               {CERTIFICATIONS.map((cert) => (
@@ -225,31 +205,33 @@ export default function Home() {
         </section>
 
         <section id="contact" className="section-block">
-          <div className="contact-banner">
-            <p className="section-eyebrow">05 // LET&apos;S CONNECT</p>
-            <h2>Open to internships &amp; impactful builds.</h2>
-            <p>
-              Looking for software engineering, data analytics, or applied AI internship
-              opportunities where I can contribute immediately and learn fast.
-            </p>
+          <TiltCard maxTilt={3}>
+            <div className="contact-banner">
+              <p className="section-eyebrow">05 // LET&apos;S CONNECT</p>
+              <h2>Open to internships &amp; impactful builds.</h2>
+              <p>
+                Looking for software engineering, data analytics, or applied AI internship
+                opportunities where I can contribute immediately and learn fast.
+              </p>
 
-            <div className="contact-actions">
-              <a href={`mailto:${PROFILE.email}`} className="btn-primary">
-                <span>Email {PROFILE.shortName}</span>
-                <ArrowUpRightIcon className="icon-xs" />
-              </a>
-              <CopyEmailButton email={PROFILE.email} />
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRightIcon className="icon-xs" />
-              </a>
+              <div className="contact-actions">
+                <a href={`mailto:${PROFILE.email}`} className="btn-primary">
+                  <span>Email {PROFILE.shortName}</span>
+                  <ArrowUpRightIcon className="icon-xs" />
+                </a>
+                <CopyEmailButton email={PROFILE.email} />
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRightIcon className="icon-xs" />
+                </a>
+              </div>
             </div>
-          </div>
+          </TiltCard>
         </section>
       </main>
 
