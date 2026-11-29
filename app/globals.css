@@ -167,17 +167,37 @@ button {
   margin-bottom: 14px;
 }
 
-.portrait-chip-live {
+.portrait-mode-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
+  gap: 4px;
+  padding: 3px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: #a7f3d0;
+  background: rgba(9, 11, 14, 0.72);
+  border: 1px solid var(--border);
+}
+
+.portrait-mode-btn {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.portrait-mode-btn:hover {
+  color: var(--text);
+}
+
+.portrait-mode-btn.is-active {
+  background: var(--accent);
+  color: #062116;
+  font-weight: 600;
 }
 
 .portrait-frame {
