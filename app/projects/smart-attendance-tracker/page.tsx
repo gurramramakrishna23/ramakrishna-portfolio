@@ -1,14 +1,16 @@
+import Link from "next/link";
+
 export default function SmartAttendanceTrackerPage() {
   return (
     <main className="project-page">
       <nav className="navbar">
-        <a href="/" className="logo">
+        <Link href="/" className="logo">
           RK.
-        </a>
+        </Link>
 
-        <a href="/" className="back-link">
+        <Link href="/" className="back-link">
           ← Back to Portfolio
-        </a>
+        </Link>
       </nav>
 
       <section className="project-hero">
@@ -36,9 +38,9 @@ export default function SmartAttendanceTrackerPage() {
             View on GitHub ↗
           </a>
 
-          <a href="/" className="secondary-button">
+          <Link href="/" className="secondary-button">
             Portfolio →
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -131,7 +133,7 @@ export default function SmartAttendanceTrackerPage() {
           <div className="workflow-step">
             <strong>01</strong>
             <h3>Register</h3>
-            <p>Capture and register a student's face data.</p>
+            <p>Capture and register a student&apos;s face data.</p>
           </div>
 
           <div className="workflow-arrow">→</div>

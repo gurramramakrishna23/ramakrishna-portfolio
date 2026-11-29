@@ -1,17 +1,19 @@
+import Link from "next/link";
+
 export default function DataCleaningDashboardPage() {
   return (
     <main className="project-page">
       <nav className="navbar">
-        <a href="/" className="logo">
+        <Link href="/" className="logo">
           RK.
-        </a>
+        </Link>
 
         <div className="nav-links">
-          <a href="/#about">About</a>
-          <a href="/#skills">Skills</a>
-          <a href="/#experience">Experience</a>
-          <a href="/#projects">Projects</a>
-          <a href="/#contact">Contact</a>
+          <Link href="/#about">About</Link>
+          <Link href="/#skills">Skills</Link>
+          <Link href="/#experience">Experience</Link>
+          <Link href="/#projects">Projects</Link>
+          <Link href="/#contact">Contact</Link>
         </div>
 
         <a href="/resume.pdf" className="nav-resume">
@@ -20,9 +22,9 @@ export default function DataCleaningDashboardPage() {
       </nav>
 
       <section className="project-hero">
-        <a href="/" className="back-link">
+        <Link href="/" className="back-link">
           ← Back to Portfolio
-        </a>
+        </Link>
 
         <p className="section-label">PROJECT / 03</p>
 
